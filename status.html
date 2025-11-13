@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>حالة الاتصال</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <h1>✓ متصل</h1>
+            <p>اتصالك نشط</p>
+        </div>
+
+        <div class="timer-card">
+            <p class="timer-label">الوقت المتبقي</p>
+            <div class="timer-display" id="timerValue">08:00:00</div>
+        </div>
+
+        <button class="btn btn-large btn-danger" onclick="handleLogout()">
+            <i class="fas fa-sign-out-alt"></i> قطع الاتصال
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            startTimer();
+        });
+
+        function startTimer() {
+            const timerDisplay = document.getElementById('timerValue');
+            let timeLeft = 8 * 3600;
+
+            setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    const hours = Math.floor(timeLeft / 3600);
+                    const minutes = Math.floor((timeLeft % 3600) / 60);
+                    const seconds = timeLeft % 60;
+
+                    timerDisplay.textContent = 
+                        String(hours).padStart(2, '0') + ':' +
+                        String(minutes).padStart(2, '0') + ':' +
+                        String(seconds).padStart(2, '0');
+                }
+            }, 1000);
+        }
+
+        function handleLogout() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة الاختبار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo'; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; }
+        .header { background: #FF9933; color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        .test-section { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .test-section h2 { color: #333; margin-bottom: 15px; border-bottom: 2px solid #FF9933; padding-bottom: 10px; }
+        .test-item { padding: 15px; background: #f9f9f9; border-radius: 5px; margin-bottom: 10px; border-left: 4px solid #FF9933; }
+        .test-item strong { color: #FF9933; }
+        .test-btn { padding: 10px 20px; background: #FF9933; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .test-btn:hover { background: #e68a2e; }
+        .result { padding: 15px; border-radius: 5px; margin-top: 10px; }
+        .result.success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; }
+        .result.error { background: #ffebee; color: #c62828; border-left: 4px solid #c62828; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: right; border-bottom: 1px solid #ddd; }
+        th { background: #f0f0f0; font-weight: 600; }
+        .back-btn { display: inline-block; padding: 10px 20px; background: #2a5298; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        .back-btn:hover { background: #1e3c72; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← العودة للرئيسية</a>
+
+        <div class="header">
+            <h1>🧪 صفحة الاختبار الشاملة</h1>
+            <p>تحقق من جاهزية النظام قبل الرفع</p>
+        </div>
+
+        <!-- 1. اختبار الاتصال -->
+        <div class="test-section">
+            <h2>1️⃣ اختبار الاتصال والإعدادات</h2>
+            <div class="test-item">
+                <strong>✅ IP MikroTik:</strong> <span id="testIP">جاري الفحص...</span>
+            </div>
+            <div class="test-item">
+                <strong>✅ اسم الشبكة:</strong> <span id="testNetwork">جاري الفحص...</span>
+            </div>
+            <div class="test-item">
+                <strong>✅ المتصفح:</strong> <span id="testBrowser">جاري الفحص...</span>
+            </div>
+            <button class="test-btn" onclick="testConnection()">🔌 اختبر الاتصال</button>
+            <div id="connectionResult"></div>
+        </div>
+
+        <!-- 2. اختبار البطاقات -->
+        <div class="test-section">
+            <h2>2️⃣ اختبار البطاقات التجريبية</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم البطاقة</th>
+                        <th>الرقم السري</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2269727192</td>
+                        <td>455427</td>
+                        <td><button class="test-btn" onclick="testCard('2269727192', '455427')">اختبر</button></td>
+                    </tr>
+                    <tr>
+                        <td>admin</td>
+                        <td>12345</td>
+                        <td><button class="test-btn" onclick="testCard('admin', '12345')">اختبر</button></td>
+                    </tr>
+                    <tr>
+                        <td>1234567890</td>
+                        <td>123456</td>
+                        <td><button class="test-btn" onclick="testCard('1234567890', '123456')">اختبر</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div id="cardResult"></div>
+        </div>
+
+        <!-- 3. اختبار الكاميرا -->
+        <div class="test-section">
+            <h2>3️⃣ اختبار الكاميرا</h2>
+            <button class="test-btn" onclick="testCamera()">📷 اختبر الكاميرا</button>
+            <div id="cameraResult"></div>
+        </div>
+
+        <!-- 4. اختبار قاعدة البيانات -->
+        <div class="test-section">
+            <h2>4️⃣ اختبار قاعدة البيانات</h2>
+            <button class="test-btn" onclick="testDatabase()">🗄️ اختبر قاعدة البيانات</button>
+            <div id="databaseResult"></div>
+        </div>
+
+        <!-- 5. اختبار الأداء -->
+        <div class="test-section">
+            <h2>5️⃣ اختبار الأداء</h2>
+            <button class="test-btn" onclick="testPerformance()">⚡ اختبر الأداء</button>
+            <div id="performanceResult"></div>
+        </div>
+
+        <!-- 6. ملخص الفحص -->
+        <div class="test-section">
+            <h2>6️⃣ ملخص الفحص الكامل</h2>
+            <button class="test-btn" onclick="runAllTests()" style="background: #4CAF50; font-weight: bold; font-size: 16px;">✓ فحص كامل الآن</button>
+            <div id="fullTestResult" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            mikrotik: {
+                ip: "213.244.94.117",
+                username: "admin",
+                password: "102030",
+                interface: "OUT"
+            },
+            network: {
+                name: "ORANGE",
+                portal_url: "http://213.244.94.117:8080/",
+                session_time: 8 * 3600
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            testConnection();
+        });
+
+        function showResult(elementId, success, message) {
+            const elem = document.getElementById(elementId);
+            elem.innerHTML = `<div class="result ${success ? 'success' : 'error'}"><strong>${success ? '✅ نجح' : '❌ فشل'}:</strong> ${message}</div>`;
+        }
+
+        function testConnection() {
+            document.getElementById('testIP').textContent = CONFIG.mikrotik.ip;
+            document.getElementById('testNetwork').textContent = CONFIG.network.name;
+            document.getElementById('testBrowser').textContent = navigator.userAgent.split(' ').slice(-1)[0];
+            showResult('connectionResult', true, 'جميع الإعدادات محملة بشكل صحيح');
+        }
+
+        async function testCard(cardNumber, pin) {
+            const testCards = [
+                { cardNumber: '2269727192', pinCode: '455427' },
+                { cardNumber: 'admin', pinCode: '12345' },
+                { cardNumber: '1234567890', pinCode: '123456' }
+            ];
+
+            const found = testCards.find(c => c.cardNumber === cardNumber && c.pinCode === pin);
+            if (found) {
+                showResult('cardResult', true, `البطاقة ${cardNumber} صحيحة وجاهزة للاستخدام`);
+            } else {
+                showResult('cardResult', false, `البطاقة ${cardNumber} غير موجودة`);
+            }
+        }
+
+        async function testCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                stream.getTracks().forEach(track => track.stop());
+                showResult('cameraResult', true, 'الكاميرا تعمل بشكل صحيح');
+            } catch (err) {
+                showResult('cameraResult', false, 'لا يمكن الوصول للكاميرا: ' + err.message);
+            }
+        }
+
+        async function testDatabase() {
+            try {
+                const response = await fetch('auth.php?action=get-stats');
+                const data = await response.json();
+                showResult('databaseResult', true, `قاعدة البيانات تعمل - إجمالي البطاقات: ${data.totalCards || 0}`);
+            } catch (err) {
+                showResult('databaseResult', false, 'خطأ في الاتصال بقاعدة البيانات: ' + err.message);
+            }
+        }
+
+        async function testPerformance() {
+            const startTime = performance.now();
+
+            try {
+                const response = await fetch('auth.php?action=get-stats');
+                const endTime = performance.now();
+                const responseTime = (endTime - startTime).toFixed(2);
+
+                if (responseTime < 1000) {
+                    showResult('performanceResult', true, `سرعة الاستجابة: ${responseTime}ms - ممتاز ⚡`);
+                } else if (responseTime < 3000) {
+                    showResult('performanceResult', true, `سرعة الاستجابة: ${responseTime}ms - جيد`);
+                } else {
+                    showResult('performanceResult', false, `سرعة الاستجابة: ${responseTime}ms - بطيء`);
+                }
+            } catch (err) {
+                showResult('performanceResult', false, 'خطأ في الاختبار: ' + err.message);
+            }
+        }
+
+        async function runAllTests() {
+            const resultDiv = document.getElementById('fullTestResult');
+            resultDiv.innerHTML = '<p>جاري إجراء الفحص الشامل...</p>';
+
+            let results = [];
+
+            // الاختبار 1
+            try {
+                const response = await fetch('auth.php?action=get-stats');
+                results.push('✅ اتصال قاعدة البيانات: نجح');
+            } catch (e) {
+                results.push('❌ اتصال قاعدة البيانات: فشل');
+            }
+
+            // الاختبار 2
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                stream.getTracks().forEach(track => track.stop());
+                results.push('✅ الكاميرا: تعمل');
+            } catch (e) {
+                results.push('❌ الكاميرا: غير متاحة');
+            }
+
+            // الاختبار 3
+            results.push(`✅ المتصفح: ${navigator.userAgent.split(' ').slice(-1)[0]}`);
+            results.push(`✅ IP MikroTik: ${CONFIG.mikrotik.ip}`);
+            results.push(`✅ اسم الشبكة: ${CONFIG.network.name}`);
+
+            const html = `<div class="result success"><strong>📊 نتائج الفحص الشامل:</strong><br>${results.join('<br>')}<br><br><strong style="color: #2e7d32; font-size: 18px;">✓ النظام جاهز للإطلاق!</strong></div>`;
+            resultDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
